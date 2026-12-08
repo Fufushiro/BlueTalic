@@ -1,85 +1,222 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/white"
-    android:gravity="top">
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:padding="16dp">
 
-    <!-- Título -->
-    <TextView
+    <LinearLayout
+        android:id="@+id/contentLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="BlueItalic"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="@color/text_primary"
-        android:gravity="center"
-        android:layout_marginTop="32dp"
-        android:layout_marginBottom="40dp" />
+        android:orientation="vertical">
 
-    <!-- Etiqueta para el campo de entrada -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Escribe tu texto:"
-        android:textSize="14sp"
-        android:textColor="@color/text_secondary"
-        android:layout_marginBottom="12dp" />
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/app_name"
+            android:textColor="@color/text_primary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
 
-    <!-- EditText para entrada de texto -->
-    <EditText
-        android:id="@+id/editTextInput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Escribe aquí..."
-        android:minHeight="140dp"
-        android:gravity="top|start"
-        android:padding="16dp"
-        android:background="@drawable/input_rounded_background"
-        android:textSize="16sp"
-        android:textColor="@color/text_primary"
-        android:textColorHint="@color/text_secondary"
-        android:inputType="textMultiLine|textCapSentences"
-        android:layout_marginBottom="32dp" />
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/inputCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="@color/input_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/outline"
+            app:strokeWidth="1dp">
 
-    <!-- Etiqueta para el resultado -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Texto convertido:"
-        android:textSize="14sp"
-        android:textColor="@color/text_secondary"
-        android:layout_marginBottom="12dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-    <!-- TextView para mostrar el resultado -->
-    <TextView
-        android:id="@+id/textViewOutput"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="140dp"
-        android:padding="16dp"
-        android:background="@drawable/input_rounded_background"
-        android:textSize="16sp"
-        android:textColor="@color/text_primary"
-        android:text=""
-        android:gravity="top|start"
-        android:layout_marginBottom="32dp" />
+                <TextView
+                    android:id="@+id/inputLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:labelFor="@id/editTextInput"
+                    android:text="@string/input_label"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" />
 
-    <!-- Botón para copiar -->
-    <Button
-        android:id="@+id/buttonCopy"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Copiar"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@color/white"
-        android:background="@drawable/button_blue_rounded"
-        android:padding="18dp"
-        android:elevation="4dp"
-        android:stateListAnimator="@null" />
+                <EditText
+                    android:id="@+id/editTextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:importantForAutofill="no"
+                    android:background="@drawable/input_rounded_background"
+                    android:gravity="top|start"
+                    android:hint="@string/input_hint"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minHeight="144dp"
+                    android:padding="16dp"
+                    android:scrollbars="vertical"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-</LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/outputCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:accessibilityLiveRegion="none"
+            app:cardBackgroundColor="@color/output_surface"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp"
+            app:strokeColor="@color/outline"
+            app:strokeWidth="1dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/outputLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/output_label"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <FrameLayout
+                    android:id="@+id/outputContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="112dp">
+
+                    <TextView
+                        android:id="@+id/textViewOutput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="true"
+                        android:padding="4dp"
+                        android:textColor="@color/text_primary"
+                        android:textIsSelectable="true"
+                        android:textSize="18sp"
+                        android:accessibilityLiveRegion="none" />
+
+                    <TextView
+                        android:id="@+id/outputPlaceholder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:text="@string/output_placeholder"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="16sp" />
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCopy"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginBottom="24dp"
+            android:contentDescription="@string/copy"
+            android:enabled="false"
+            android:minHeight="48dp"
+            android:text="@string/copy"
+            android:textColor="@color/copy_button_text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/copy_button_background"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_copy"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/copy_button_text"
+            app:rippleColor="@color/ripple_color" />
+
+        <TextView
+            android:id="@+id/themeLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/theme_selector"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/themeToggleGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/theme_selector"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/themeLight"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/theme_light"
+                android:minWidth="0dp"
+                android:text="@string/theme_light"
+                android:textColor="@color/theme_toggle_text"
+                app:backgroundTint="@color/theme_toggle_background"
+                app:icon="@drawable/ic_theme_light"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconTint="@color/theme_toggle_text"
+                app:strokeColor="@color/outline" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/themeDark"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/theme_dark"
+                android:minWidth="0dp"
+                android:text="@string/theme_dark"
+                android:textColor="@color/theme_toggle_text"
+                app:backgroundTint="@color/theme_toggle_background"
+                app:icon="@drawable/ic_theme_dark"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconTint="@color/theme_toggle_text"
+                app:strokeColor="@color/outline" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/themeSystem"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/theme_system"
+                android:minWidth="0dp"
+                android:text="@string/theme_system"
+                android:textColor="@color/theme_toggle_text"
+                app:backgroundTint="@color/theme_toggle_background"
+                app:icon="@drawable/ic_theme_system"
+                app:iconGravity="textStart"
+                app:iconPadding="4dp"
+                app:iconTint="@color/theme_toggle_text"
+                app:strokeColor="@color/outline" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+    </LinearLayout>
+</ScrollView>

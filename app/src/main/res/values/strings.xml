@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">BlueTalic</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Copiado</string>
+    <string name="theme_selector">Apariencia</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="input_label">Tu texto</string>
+    <string name="input_hint">Escribe o pega aquí…</string>
+    <string name="output_label">Resultado</string>
+    <string name="output_placeholder">El texto convertido aparecerá aquí</string>
+    <string name="copy_clip_label">Texto en itálica</string>
+    <string name="copied_accessibility">Texto copiado</string>
+    <string name="output_accessibility">Texto convertido: %1$s</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#101923</color>
+    <color name="input_surface">#1B2836</color>
+    <color name="output_surface">#223446</color>
+    <color name="brand_primary">#90CAF9</color>
+    <color name="on_primary">#102235</color>
+    <color name="text_primary">#F1F5FA</color>
+    <color name="text_secondary">#BCC9D8</color>
+    <color name="outline">#718399</color>
+    <color name="theme_toggle_background_unchecked">#1B2836</color>
+    <color name="theme_toggle_background_checked">#90CAF9</color>
+    <color name="theme_toggle_text_unchecked">#F1F5FA</color>
+    <color name="theme_toggle_text_checked">#102235</color>
+    <color name="copy_button_background_enabled">#90CAF9</color>
+    <color name="copy_button_background_disabled">#3B4958</color>
+    <color name="copy_button_text_enabled">#102235</color>
+    <color name="copy_button_text_disabled">#C2CEDA</color>
+    <color name="ripple_color">#3390CAF9</color>
+    <color name="launcher_green">#3DDC84</color>
+    <color name="launcher_grid_transparent">#00000000</color>
+    <color name="launcher_grid_stroke">#33FFFFFF</color>
+</resources>

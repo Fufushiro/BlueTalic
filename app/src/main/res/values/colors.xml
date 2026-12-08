@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="background_light">#F5F7FA</color>
-    <color name="button_blue">#4FC3F7</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="border_light">#E0E0E0</color>
+    <color name="app_background">#F5F8FC</color>
+    <color name="input_surface">#FFFFFF</color>
+    <color name="output_surface">#EAF2FB</color>
+    <color name="brand_primary">#0057B8</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="text_primary">#14263D</color>
+    <color name="text_secondary">#4B5D73</color>
+    <color name="outline">#8493A6</color>
+    <color name="theme_toggle_background_unchecked">#FFFFFF</color>
+    <color name="theme_toggle_background_checked">#0057B8</color>
+    <color name="theme_toggle_text_unchecked">#14263D</color>
+    <color name="theme_toggle_text_checked">#FFFFFF</color>
+    <color name="copy_button_background_enabled">#0057B8</color>
+    <color name="copy_button_background_disabled">#D5DCE5</color>
+    <color name="copy_button_text_enabled">#FFFFFF</color>
+    <color name="copy_button_text_disabled">#405266</color>
+    <color name="ripple_color">#330057B8</color>
+    <color name="launcher_green">#3DDC84</color>
+    <color name="launcher_grid_transparent">#00000000</color>
+    <color name="launcher_grid_stroke">#33FFFFFF</color>
 </resources>
